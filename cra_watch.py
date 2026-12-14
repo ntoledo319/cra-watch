@@ -461,11 +461,11 @@ def osv_aliases(vuln_ids, quiet=False):
 
 # ---------------------------------------------------------------------- report
 
-def clocks(now: datetime) -> dict:
+def clocks(now: datetime, fix_available_at=None) -> dict:
     return {
         "early_warning": now + timedelta(hours=24),
         "notification": now + timedelta(hours=72),
-        "final_report": now + timedelta(days=14),
+        "final_report": (fix_available_at + timedelta(days=14)) if fix_available_at is not None else None,
     }
 
 
@@ -579,7 +579,9 @@ def run_scan(args) -> int:
             "kev_entries": kev.get("count"),
             "kev_matches": len(findings),
             "findings": findings,
-            "clocks_if_confirmed_now": {k: v.isoformat() for k, v in cl.items()},
+            "clocks_if_confirmed_now": {k: (v.isoformat() if v is not None else None) for k, v in cl.items()},
+            "final_report_rule": ("within 14 days after a corrective or mitigating measure is available "
+                                  "(Art. 14(2)(c)); not inferred from awareness alone"),
             "disclaimer": ("A KEV listing evidences exploitation in the wild, not exploitation "
                            "in your product. Article 14 requires the latter. Human decision required."),
         }, indent=2))
@@ -640,9 +642,10 @@ def run_scan(args) -> int:
     print()
     print(f"    Early warning     within 24h    {C.yellow(fmt(cl['early_warning']))}")
     print(f"    Notification      within 72h    {C.yellow(fmt(cl['notification']))}")
-    print(f"    Final report      within 14d    {C.yellow(fmt(cl['final_report']))}")
+    print("    Final report      within 14 days after a corrective or mitigating measure is available.")
+    print(C.dim("                      No final-report date is inferred from awareness alone (Art. 14(2)(c))."))
     print()
-    print(C.dim("    (measured from now; the real clock runs from when you became aware."))
+    print(C.dim("    (measured from now; the 24h/72h clocks run from when you became aware."))
     print(C.dim("     For a severe incident the final report is due one month after the"))
     print(C.dim("     incident notification instead.)"))
     print()
@@ -655,25 +658,30 @@ def run_scan(args) -> int:
 
 
 def cmd_clock(args) -> int:
-    if args.at:
+    def parse_iso(raw: str, flag: str) -> datetime:
         try:
-            base = datetime.fromisoformat(args.at.replace("Z", "+00:00"))
-            if base.tzinfo is None:
-                base = base.replace(tzinfo=timezone.utc)
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
         except ValueError:
-            raise SystemExit(C.red("error: --at must be ISO-8601, e.g. 2026-09-14T08:00:00Z"))
-    else:
-        base = datetime.now(timezone.utc)
-    cl = clocks(base)
+            raise SystemExit(C.red(f"error: {flag} must be ISO-8601, e.g. 2026-09-14T08:00:00Z"))
+
+    base = parse_iso(args.at, "--at") if args.at else datetime.now(timezone.utc)
+    fix_at = parse_iso(args.fix_at, "--fix-at") if getattr(args, "fix_at", None) else None
+    cl = clocks(base, fix_available_at=fix_at)
     now = datetime.now(timezone.utc)
     print()
     print(C.bold("  Article 14 reporting clock"))
     print(C.dim(f"  awareness established   {fmt(base)}"))
+    if fix_at is not None:
+        print(C.dim(f"  fix/mitigation ready    {fmt(fix_at)}"))
     print()
     for label, key, window in (("Early warning", "early_warning", "24 hours"),
                                ("Notification", "notification", "72 hours"),
                                ("Final report", "final_report", "14 days")):
         due = cl[key]
+        if due is None:
+            print(f"  {label:<16} {window:<9} within 14d after fix/mitigation is available (pass --fix-at)")
+            continue
         left = due - now
         if left.total_seconds() < 0:
             state = C.red(f"OVERDUE by {-left.days}d {int(-left.total_seconds() % 86400 // 3600)}h")
@@ -682,7 +690,7 @@ def cmd_clock(args) -> int:
         print(f"  {label:<16} {window:<9} {fmt(due)}   {state}")
     print()
     print(C.dim("  Severe incident: final report is due one month after the incident"))
-    print(C.dim("  notification rather than 14 days. Check which track you are on."))
+    print(C.dim("  notification rather than 14 days (Art. 14(4)(c)). Check which track you are on."))
     print()
     return 0
 
@@ -704,8 +712,9 @@ def main(argv=None) -> int:
     s.add_argument("--depth", type=int, default=6, help="max directory depth to walk (default 6)")
     s.set_defaults(func=run_scan)
 
-    c = sub.add_parser("clock", help="compute the 24h/72h/14d deadlines from an awareness timestamp")
+    c = sub.add_parser("clock", help="compute the 24h/72h/14d deadlines from awareness and fix timestamps")
     c.add_argument("--at", help="ISO-8601 time you became aware (default: now)")
+    c.add_argument("--fix-at", help="ISO-8601 time a corrective or mitigating measure became available")
     c.set_defaults(func=cmd_clock)
 
     args = p.parse_args(argv)

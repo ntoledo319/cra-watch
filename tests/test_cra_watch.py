@@ -91,7 +91,11 @@ class TestClocks(unittest.TestCase):
         c = cw.clocks(base)
         self.assertEqual(c["early_warning"], base + timedelta(hours=24))
         self.assertEqual(c["notification"], base + timedelta(hours=72))
-        self.assertEqual(c["final_report"], base + timedelta(days=14))
+        self.assertIsNone(c["final_report"])
+
+        fix = datetime(2026, 9, 18, 12, 0, 0, tzinfo=timezone.utc)
+        c2 = cw.clocks(base, fix_available_at=fix)
+        self.assertEqual(c2["final_report"], fix + timedelta(days=14))
 
     def test_format_is_utc_labelled(self):
         s = cw.fmt(datetime(2026, 9, 14, 9, 0, 0, tzinfo=timezone.utc))

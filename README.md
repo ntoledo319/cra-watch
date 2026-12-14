@@ -12,8 +12,9 @@ Note the wording. Not "critical". Not "CVSS 9.8". Not "there's a PoC on GitHub".
 **Actively exploited.** That is a far smaller set than your vulnerability scanner's
 output — and it is the only set that starts a 24-hour clock.
 
-**No install?** Paste a lockfile or SBOM into the free browser checker — it runs
-entirely client-side, your file contents never leave your machine:
+**No install?** Paste a lockfile or SBOM into the free browser checker — parsed
+client-side in your browser (component names and versions are queried against
+the public OSV.dev API; no file contents are uploaded to us):
 <https://cra.toledotechnologies.com/check/>
 
 Most tools hand you 400 CVEs and let you work out which ones matter. `cra-watch`
@@ -34,7 +35,8 @@ answers one question:
 
     Early warning     within 24h    2026-09-15 08:40:10 UTC
     Notification      within 72h    2026-09-17 08:40:10 UTC
-    Final report      within 14d    2026-09-28 08:40:10 UTC
+    Final report      within 14 days after a corrective or mitigating measure is available.
+                      No final-report date is inferred from awareness alone (Art. 14(2)(c)).
 ```
 
 ## Install
@@ -82,7 +84,8 @@ cra-watch scan                      # scan the current directory
 cra-watch scan /path/to/project     # scan somewhere else
 cra-watch scan --sbom sbom.json     # scan a CycloneDX or SPDX SBOM
 cra-watch scan --json               # machine-readable, for CI
-cra-watch clock --at 2026-09-14T09:00:00Z   # what are my deadlines?
+cra-watch clock --at 2026-09-14T09:00:00Z   # 24h & 72h deadlines from awareness
+cra-watch clock --at 2026-09-14T09:00:00Z --fix-at 2026-09-18T12:00:00Z  # + 14d final report
 ```
 
 **Exit codes** — designed to be a CI gate:
