@@ -69,7 +69,7 @@ commit in a repo that has no dependency manifest:
 ```yaml
 repos:
   - repo: https://github.com/ntoledo319/cra-watch
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
       - id: cra-watch
 ```
