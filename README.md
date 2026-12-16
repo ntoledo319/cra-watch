@@ -190,19 +190,20 @@ you should know about them rather than discover them.
 
 ## Related
 
-The free tool finds the shortlist. Deciding and filing under a 24-hour clock is a
+The free tool finds the shortlist. Deciding and filing under a 24-hour UTC clock is a
 process problem — who is accountable, what the early warning says when you still
 know almost nothing, what evidence defends a decision *not* to report.
 
-The **CRA 24-Hour Reporting Kit** covers that: decision tree, the three clocks,
-fill-in-the-blank early-warning / 72-hour / final-report templates, an evidence
-log, and a 30-minute tabletop dry-run. <https://cra.toledotechnologies.com>
+- **[Free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)** — preview how observations stay separated from reportability decisions during an open investigation.
+- **[CRA 24-Hour Reporting Kit ($149 single-org / $490 consultancy)](https://cra.toledotechnologies.com/#buy-cra)** — Article 14 decision tree, worked UTC clocks (actively exploited vulnerability vs. severe incident), fill-in early-warning / 72-hour / final-report templates, contemporaneous evidence log, roles for the first 24 hours, and a 30-minute tabletop dry-run (6 editable Markdown files + combined PDF).
+- **[Vulnerability Handling Starter Pack ($29)](https://cra.toledotechnologies.com/#buy-sp)** — RFC 9116 `security.txt`, coordinated disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 baseline files that belong in every repo.
+- **[`pld-watch` (free, MIT)](https://github.com/ntoledo319/pld-watch) & [EU Product Liability Directive Kit ($149)](https://cra.toledotechnologies.com/pld/#buy-pld)** — for the separate post-December 2026 strict-liability question under Directive (EU) 2024/2853 (*which components you ship are past upstream end-of-life and can no longer receive security updates?*).
 
 ## Further reading
 
-[The EU Cyber Resilience Act and the new Product Liability Directive - what an engineer actually
-has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a) - the two dates, the two different questions they ask, real commands against the
-KEV/OSV/endoflife APIs, and the things the law does not say. No account needed to read it.
+- [CRA Article 14 on ENISA's Single Reporting Platform: the two final-report clocks teams get backwards](https://dev.to/nicholas_toledo_5a6f9e576/cra-article-14-on-enisas-single-reporting-platform-the-two-final-report-clocks-teams-get-backwards-599m) — why `Art. 14(2)(c)` (14 days after a fix or workaround is available) differs from `Art. 14(4)(c)` (1 month after the 72h incident notification), plus a UTC runbook worksheet.
+- [The EU Product Liability Directive (2024/2853) took effect December 9, 2026: what strict software liability changes for engineering teams](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-product-liability-directive-20242853-took-effect-december-9-2026-what-strict-software-28n5)
+- [The EU Cyber Resilience Act and the new Product Liability Directive — what an engineer actually has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a)
 
 ## Licence
 
