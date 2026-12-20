@@ -195,9 +195,9 @@ process problem — who is accountable, what the early warning says when you sti
 know almost nothing, what evidence defends a decision *not* to report.
 
 - **[Free synthetic evidence-log sample](https://cra.toledotechnologies.com/samples/cra-evidence-sample.html)** — preview how observations stay separated from reportability decisions during an open investigation.
-- **[CRA 24-Hour Reporting Kit ($149 single-org / $490 consultancy)](https://cra.toledotechnologies.com/#buy-cra)** — Article 14 decision tree, worked UTC clocks (actively exploited vulnerability vs. severe incident), fill-in early-warning / 72-hour / final-report templates, contemporaneous evidence log, roles for the first 24 hours, and a 30-minute tabletop dry-run (6 editable Markdown files + combined PDF).
-- **[Vulnerability Handling Starter Pack ($29)](https://cra.toledotechnologies.com/#buy-sp)** — RFC 9116 `security.txt`, coordinated disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 baseline files that belong in every repo.
-- **[`pld-watch` (free, MIT)](https://github.com/ntoledo319/pld-watch) & [EU Product Liability Directive Kit ($149)](https://cra.toledotechnologies.com/pld/#buy-pld)** — for the separate post-December 2026 strict-liability question under Directive (EU) 2024/2853 (*which components you ship are past upstream end-of-life and can no longer receive security updates?*).
+- **[CRA 24-Hour Reporting Kit ($149, instant download)](https://toledotechnologies.gumroad.com/l/cra-reporting-kit)** — Article 14 decision tree, worked UTC clocks (actively exploited vulnerability vs. severe incident), fill-in early-warning / 72-hour / final-report templates, contemporaneous evidence log, roles for the first 24 hours, and a 30-minute tabletop dry-run (6 editable Markdown files + combined PDF).
+- **[Vulnerability Handling Starter Pack ($29)](https://toledotechnologies.gumroad.com/l/starter-pack)** — RFC 9116 `security.txt`, coordinated disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 baseline files that belong in every repo.
+- **[`pld-watch` (free, MIT)](https://github.com/ntoledo319/pld-watch) & [EU Product Liability Directive Kit ($149)](https://toledotechnologies.gumroad.com/l/pld-kit)** — for the separate post-December 2026 strict-liability question under Directive (EU) 2024/2853 (*which components you ship are past upstream end-of-life and can no longer receive security updates?*).
 
 ## Further reading
 
