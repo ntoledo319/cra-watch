@@ -96,7 +96,9 @@ cra-watch clock --at 2026-09-14T09:00:00Z --fix-at 2026-09-18T12:00:00Z  # + 14d
 | `1` | at least one KEV match, human decision required |
 | `2` | nothing scannable found |
 
-### In CI
+### In CI (GitHub Action)
+
+Install from [GitHub Marketplace (`cra-watch`)](https://github.com/marketplace/actions/cra-watch):
 
 ```yaml
 # .github/workflows/cra-watch.yml
@@ -109,10 +111,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: curl -fsSL https://raw.githubusercontent.com/ntoledo319/cra-watch/main/cra_watch.py -o cra-watch.py
-      - run: python3 cra-watch.py scan --json > cra-watch.json || true
-      - run: python3 cra-watch.py scan
+      - uses: ntoledo319/cra-watch@v1.1.0
+        with:
+          json-output: cra-watch.json
+          fail-on-match: "true"
 ```
+
+You can also pass `sbom: path/to/sbom.json` to scan a CycloneDX or SPDX JSON SBOM directly instead of walking the repository tree.
 
 Run it on a **schedule**, not just on push. The KEV catalogue gains entries
 continuously. A repository that was clean yesterday can be a reporting question
@@ -199,11 +204,13 @@ know almost nothing, what evidence defends a decision *not* to report.
 - **[Vulnerability Handling Starter Pack ($29)](https://toledotechnologies.gumroad.com/l/starter-pack)** — RFC 9116 `security.txt`, coordinated disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 baseline files that belong in every repo.
 - **[`pld-watch` (free, MIT)](https://github.com/ntoledo319/pld-watch) & [EU Product Liability Directive Kit ($149)](https://toledotechnologies.gumroad.com/l/pld-kit)** — for the separate post-December 2026 strict-liability question under Directive (EU) 2024/2853 (*which components you ship are past upstream end-of-life and can no longer receive security updates?*).
 
-## Further reading
+## Further reading (EUR-Lex cited guides)
 
-- [CRA Article 14 on ENISA's Single Reporting Platform: the two final-report clocks teams get backwards](https://dev.to/nicholas_toledo_5a6f9e576/cra-article-14-on-enisas-single-reporting-platform-the-two-final-report-clocks-teams-get-backwards-599m) — why `Art. 14(2)(c)` (14 days after a fix or workaround is available) differs from `Art. 14(4)(c)` (1 month after the 72h incident notification), plus a UTC runbook worksheet.
-- [The EU Product Liability Directive (2024/2853) took effect December 9, 2026: what strict software liability changes for engineering teams](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-product-liability-directive-20242853-took-effect-december-9-2026-what-strict-software-28n5)
-- [The EU Cyber Resilience Act and the new Product Liability Directive — what an engineer actually has to do](https://dev.to/nicholas_toledo_5a6f9e576/the-eu-cyber-resilience-act-and-the-new-product-liability-directive-what-an-engineer-actually-has-1l2a)
+- [CRA Article 14: what goes in the 24-hour, 72-hour and final reports](https://cra.toledotechnologies.com/article-14/) — exact reporting contents and UTC clock example (`Art. 14(2)(c)` 14d post-fix vs `Art. 14(4)(c)` 1 month post-72h).
+- [Which CSIRT do you notify under CRA Article 14? (EU & non-EU manufacturers)](https://cra.toledotechnologies.com/which-csirt-to-notify/) — main-establishment test and the four-step cascade for US/UK/Swiss/non-EU vendors on ENISA's single reporting platform.
+- [CRA penalties and fines (Article 64): tiers and the corrected 24-hour small-business relief](https://cra.toledotechnologies.com/cra-penalties/) — including Corrigendum OJ L 2025/90555.
+- [What counts as an actively exploited vulnerability](https://cra.toledotechnologies.com/actively-exploited/) · [Severe incident reporting](https://cra.toledotechnologies.com/severe-incident/) · [Products already on the market (Art. 69(3))](https://cra.toledotechnologies.com/products-already-on-market/) · [Open-source software & stewards](https://cra.toledotechnologies.com/open-source-cra/) · [Support period](https://cra.toledotechnologies.com/support-period/) · [SBOM requirements & BSI TR-03183-2](https://cra.toledotechnologies.com/sbom-requirements/)
+- **Auf Deutsch:** [Alle 11 deutschsprachigen Leitfäden zur Cyberresilienz-Verordnung (CRA) und EU-Produkthaftung](https://cra.toledotechnologies.com/de/)
 
 ## Licence
 
