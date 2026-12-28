@@ -204,13 +204,14 @@ know almost nothing, what evidence defends a decision *not* to report.
 - **[Vulnerability Handling Starter Pack ($29)](https://toledotechnologies.gumroad.com/l/starter-pack)** — RFC 9116 `security.txt`, coordinated disclosure policy, intake & triage runbook, advisory/CVE process, and the 5 baseline files that belong in every repo.
 - **[`pld-watch` (free, MIT)](https://github.com/ntoledo319/pld-watch) & [EU Product Liability Directive Kit ($149)](https://toledotechnologies.gumroad.com/l/pld-kit)** — for the separate post-December 2026 strict-liability question under Directive (EU) 2024/2853 (*which components you ship are past upstream end-of-life and can no longer receive security updates?*).
 
-## Further reading (EUR-Lex cited guides)
+## Further reading & free interactive tools (EUR-Lex cited)
 
-- [CRA Article 14: what goes in the 24-hour, 72-hour and final reports](https://cra.toledotechnologies.com/article-14/) — exact reporting contents and UTC clock example (`Art. 14(2)(c)` 14d post-fix vs `Art. 14(4)(c)` 1 month post-72h).
-- [Which CSIRT do you notify under CRA Article 14? (EU & non-EU manufacturers)](https://cra.toledotechnologies.com/which-csirt-to-notify/) — main-establishment test and the four-step cascade for US/UK/Swiss/non-EU vendors on ENISA's single reporting platform.
-- [CRA penalties and fines (Article 64): tiers and the corrected 24-hour small-business relief](https://cra.toledotechnologies.com/cra-penalties/) — including Corrigendum OJ L 2025/90555.
+- **[CRA Article 14 reporting template & live UTC deadline calculator](https://cra.toledotechnologies.com/cra-reporting-template/)** — statutory 24h / 72h / final-report field outlines + client-side UTC clock calculator (`Art. 14(2)(c)` 14d post-fix vs `Art. 14(4)(c)` 1 month post-72h).
+- **[CRA 2026 vs 2027 readiness checklist (interactive)](https://cra.toledotechnologies.com/cra-compliance-checklist/)** — browser-local 12-item checklist splitting live Art. 14 obligations from 11 Dec 2027 Annex I obligations.
+- **[Vulnerability disclosure policy & `security.txt` template](https://cra.toledotechnologies.com/vulnerability-disclosure-policy-template/)** — Annex I Part II (5)–(6), Annex II (2), and copyable RFC 9116 `/.well-known/security.txt` skeleton.
+- [CRA Article 14: what goes in the 24-hour, 72-hour and final reports](https://cra.toledotechnologies.com/article-14/) · [Which CSIRT to notify (EU & non-EU)](https://cra.toledotechnologies.com/which-csirt-to-notify/) · [CRA penalties & small-firm relief (Corrigendum OJ L 2025/90555)](https://cra.toledotechnologies.com/cra-penalties/)
 - [What counts as an actively exploited vulnerability](https://cra.toledotechnologies.com/actively-exploited/) · [Severe incident reporting](https://cra.toledotechnologies.com/severe-incident/) · [Products already on the market (Art. 69(3))](https://cra.toledotechnologies.com/products-already-on-market/) · [Open-source software & stewards](https://cra.toledotechnologies.com/open-source-cra/) · [Support period](https://cra.toledotechnologies.com/support-period/) · [SBOM requirements & BSI TR-03183-2](https://cra.toledotechnologies.com/sbom-requirements/)
-- **Auf Deutsch:** [Alle 11 deutschsprachigen Leitfäden zur Cyberresilienz-Verordnung (CRA) und EU-Produkthaftung](https://cra.toledotechnologies.com/de/)
+- **Auf Deutsch:** [Alle 15 deutschsprachigen Leitfäden, Vorlagen & interaktiven Tools (CRA & EU-Produkthaftung)](https://cra.toledotechnologies.com/de/)
 
 ## Licence
 
